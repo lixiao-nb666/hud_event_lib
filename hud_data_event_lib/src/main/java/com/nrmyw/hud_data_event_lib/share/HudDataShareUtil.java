@@ -42,7 +42,6 @@ public class HudDataShareUtil {
         if(null==share){
             return;
         }
-
         share.putVersionCode(nowMac,updateVersion);
     }
 

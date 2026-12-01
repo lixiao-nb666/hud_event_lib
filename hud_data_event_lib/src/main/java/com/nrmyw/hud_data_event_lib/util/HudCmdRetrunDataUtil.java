@@ -78,9 +78,24 @@ public class HudCmdRetrunDataUtil {
                         deviceVersion=HudVersionConfig.defVersion;
                     }
                     String shareVersion= HudDataShareUtil.getInstance().getShareVersion();
-                    if(!TextUtils.isEmpty(shareVersion)){
-                        deviceVersion=VersionUtil.getHightVersion(deviceVersion,shareVersion);
+                    if(TextUtils.isEmpty(shareVersion)){
+                        HudDataShareUtil.getInstance().setOtaVersion(deviceVersion);
+                        HudDataShareUtil.getInstance().updateOk();
+                    }else {
+                        if(shareVersion.equals(deviceVersion)){
+
+                        }else {
+                            //如果他们2个值不一样，获得高版本信息
+                            deviceVersion=VersionUtil.getHightVersion(deviceVersion,shareVersion);
+                            //如果高版本信息和存储的信息不一致,保存下高版本信息
+                            if(!shareVersion.equals(deviceVersion)){
+                                HudDataShareUtil.getInstance().setOtaVersion(deviceVersion);
+                                HudDataShareUtil.getInstance().updateOk();
+                            }
+                        }
                     }
+
+
                     HudRetrunEventSubscriptionSubject.getInstence().getDeviceVersion(deviceVersion);
                     break;
                 case GET_GPS_SPEED:
