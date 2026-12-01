@@ -20,6 +20,7 @@ import com.nrmyw.hud_data_event_lib.manager.turn.HudSendTurnTypeManager;
 import com.nrmyw.hud_data_event_lib.manager.warningpoint.HudWarningPointManager;
 import com.nrmyw.hud_data_event_lib.manager.warningpoint.HudWarningPointReShowManager;
 import com.nrmyw.hud_data_event_lib.manager.yellowstatu.HudYellowStatuManager;
+import com.nrmyw.hud_data_event_lib.share.HudDataShareUtil;
 import com.nrmyw.hud_data_event_lib.type.HudSendTwoTimeType;
 import com.nrmyw.hud_data_event_lib.util.HudBleByteUtil;
 import com.nrmyw.hud_data_event_lib.util.HudSendDataCheckUtil;
@@ -817,13 +818,17 @@ public class HudEvent implements HudEventImp {
     }
 
     @Override
-    public void setOtaMustHaveFilePermission(String otaFilePath) {
+    public void setOtaMustHaveFilePermission(String otaFilePath,String versionCode) {
         try {
+            if(TextUtils.isEmpty(versionCode)){
+                return;
+            }
             File file=new File(otaFilePath);
             if(!file.exists()){
                 BleStatuEventSubscriptionSubject.getInstance().sendBleStatu(BleStatu.SEND_OTA_ERR,"file is null !");
                 return;
             }
+            HudDataShareUtil.getInstance().setOtaVersion(versionCode);
 //            HudSendManager.getInstance().sendCmdByte(HudBleByteUtil.startOTA());
             BleSendOtaInfoBean otaInfoBean=new BleSendOtaInfoBean();
             otaInfoBean.setFileName(file.getName());

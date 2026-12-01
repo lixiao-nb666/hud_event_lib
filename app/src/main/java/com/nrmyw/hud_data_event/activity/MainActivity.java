@@ -16,6 +16,8 @@ import com.newbee.ble_lib.NewBeeBleManager;
 import com.nrmyw.ble_event_lib.type.BleSendBitmapQualityType;
 import com.nrmyw.hud_data_event.R;
 import com.nrmyw.hud_data_event_lib.HudEventManager;
+import com.nrmyw.hud_data_event_lib.share.HudDataShareUtil;
+import com.nrmyw.hud_data_event_lib.util.VersionUtil;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -50,6 +52,20 @@ public class MainActivity extends AppCompatActivity {
         sendSpeedBT.setOnClickListener(onClickListener);
         Log.i("kankanshibushikong","kankanshibushikong"+(null==HudEventManager.getInstance().getHudEvent()));
         NewBeeBleManager.getInstance().nowGetAllPermissions();
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("1.2.9","1.2.8"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("1.2.9","1.2.8fs"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("1.2.9","1.2.90"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("1.2","1.2.8"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("3.2.9","1.2.8"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("329","128"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("128","329"));
+        Log.i("kankanshibushikong","kankanshibushikong"+ VersionUtil.compare("1.2.9","1.2.09"));
+        HudDataShareUtil.getInstance().init(getApplicationContext());
+        HudDataShareUtil.getInstance().setNowMac("123456");
+        HudDataShareUtil.getInstance().setOtaVersion("1.2.09");
+        HudDataShareUtil.getInstance().updateOk();
+        Log.i("kankanshibushikong","kankanshibushikong:version---"+ HudDataShareUtil.getInstance().getShareVersion());
+
     }
 
 

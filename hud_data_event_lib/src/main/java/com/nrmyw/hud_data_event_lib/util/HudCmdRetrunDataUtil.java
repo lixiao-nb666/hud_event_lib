@@ -4,16 +4,21 @@ package com.nrmyw.hud_data_event_lib.util;
 import android.text.TextUtils;
 import android.util.Log;
 
+import com.nrmyw.ble_event_lib.bean.BleDeviceBean;
 import com.nrmyw.ble_event_lib.config.NewBeeBleConfig;
 import com.nrmyw.ble_event_lib.statu.BleStatu;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventSubscriptionSubject;
 import com.nrmyw.ble_event_lib.util.BleByteUtil;
+import com.nrmyw.hud_data_event_lib.share.HudDataShareUtil;
+import com.nrmyw.hud_data_event_lib.share.HudVersionConfig;
+import com.nrmyw.hud_data_event_lib.type.VersionCompareType;
 import com.nrmyw.hud_data_lib.event.ar.ArRetrunEventSubscriptionSubject;
 import com.nrmyw.hud_data_lib.event.retrun.HudRetrunEventSubscriptionSubject;
 import com.nrmyw.hud_data_lib.type.HudCmdRetrunType;
 import com.nrmyw.hud_data_lib.type.ar_mold.ArMoldType;
 
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 public class HudCmdRetrunDataUtil {
 
@@ -68,8 +73,13 @@ public class HudCmdRetrunDataUtil {
                 case GET_DEVICE_VERSION:
                     String deviceVersion= new String(data, StandardCharsets.UTF_8);
                     deviceVersion=getNoNullString(deviceVersion);
-                    if(!TextUtils.isEmpty(deviceVersion)&&deviceVersion.equals("1.2.04")){
-                        deviceVersion="1.2.09";
+
+                    if(TextUtils.isEmpty(deviceVersion)||List.of(HudVersionConfig.canNotUseVersions).contains(deviceVersion)){
+                        deviceVersion=HudVersionConfig.defVersion;
+                    }
+                    String shareVersion= HudDataShareUtil.getInstance().getShareVersion();
+                    if(!TextUtils.isEmpty(shareVersion)){
+                        deviceVersion=VersionUtil.getHightVersion(deviceVersion,shareVersion);
                     }
                     HudRetrunEventSubscriptionSubject.getInstence().getDeviceVersion(deviceVersion);
                     break;

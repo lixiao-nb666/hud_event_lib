@@ -11,6 +11,7 @@ import android.util.Log;
 import com.nrmyw.ble_event_lib.bean.BleSendImageEndInfoBean;
 import com.nrmyw.ble_event_lib.bean.BleSendImageInfoBean;
 import com.nrmyw.ble_event_lib.bean.BleSendImageStartInfoBean;
+import com.nrmyw.ble_event_lib.config.NewBeeBleConfig;
 import com.nrmyw.ble_event_lib.send.BleEventSubscriptionSubject;
 import com.nrmyw.ble_event_lib.statu.BleStatu;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventObserver;
@@ -27,7 +28,8 @@ import com.nrmyw.hud_data_event_lib.manager.intervalspeed.HudIntervalSpeedSendMa
 import com.nrmyw.hud_data_event_lib.manager.notifiction.HudNotifictionManager;
 import com.nrmyw.hud_data_event_lib.manager.turn.HudSendTurnTypeManager;
 import com.nrmyw.hud_data_event_lib.manager.time.HudTimeManager;
-import com.nrmyw.hud_data_event_lib.manager.warningpoint.HudWarningPointManager;
+
+import com.nrmyw.hud_data_event_lib.share.HudDataShareUtil;
 import com.nrmyw.hud_data_event_lib.util.HudCmdRetrunDataUtil;
 import com.nrmyw.hud_data_event_lib.HudEvent;
 import com.nrmyw.hud_data_lib.type.HudCmdType;
@@ -95,6 +97,8 @@ public class HudEventService extends BaseService {
 
 
 
+
+
     private BleStatuEventObserver bleStatuEventObserver=new BleStatuEventObserver() {
         @Override
         public void sendBleStatu(BleStatu bleStatu, Object... objects) {
@@ -104,9 +108,16 @@ public class HudEventService extends BaseService {
                         break;
                     case CONNECTED:
                         HudTimeManager.getInstance().setTimeStart(true);
+                        try {
+                            if(objects.length>0){
+                                HudDataShareUtil.getInstance().setNowMac(objects[0].toString());
 
+                            }
+                        }catch (Exception e){
+                        }
                         break;
                     case DISCONNECTED:
+                        HudDataShareUtil.getInstance().setNowMac("");
                         HudTimeManager.getInstance().setTimeStart(false);
                         break;
                     case SEND_IMAGE_START:
@@ -139,6 +150,17 @@ public class HudEventService extends BaseService {
                         break;
                     case SEND_IMAGE_ERR_ISRUN:
                         HudSendImageManager.getInstance().setReSendImage((BleSendImageInfoBean)objects[0]);
+                        break;
+
+                    case SEND_OTA_PROGRESS :
+                        int progress= (int) objects[0];
+                        if(progress==100){
+                            HudDataShareUtil.getInstance().updateOk();
+                        }
+                        break;
+                    case SEND_OTA_END:
+
+                        HudDataShareUtil.getInstance().updateOk();
                         break;
                 }
             }catch (Exception e){}
@@ -232,13 +254,19 @@ public class HudEventService extends BaseService {
 
 
 
+
+
+
+
     @Override
     public void init() {
+        HudDataShareUtil.getInstance().init(getApplicationContext());
         BleStatuEventSubscriptionSubject.getInstance().attach(bleStatuEventObserver);
         HudTimeManager.getInstance().setListen(timeListen);
         HudImageManeger.getInstance().setListen(imageListen);
         HudIntervalSpeedManager.getInstance().setListen(intervalSpeedListen);
         HudNotifictionManager.getInstance().setListen(notifictionListen);
+
     }
 
     @Override
@@ -269,6 +297,7 @@ public class HudEventService extends BaseService {
 
     @Override
     public void close() {
+        HudDataShareUtil.getInstance().close();
         handler.removeCallbacksAndMessages(null);
         BleStatuEventSubscriptionSubject.getInstance().detach(bleStatuEventObserver);
     }

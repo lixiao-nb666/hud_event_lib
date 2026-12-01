@@ -175,7 +175,7 @@ public interface HudEventImp {
 
     public void reboot();
 
-    public void setOtaMustHaveFilePermission(String otaFilePath);
+    public void setOtaMustHaveFilePermission(String otaFilePath,String versionCode);
 
     public void deviceSoundOpen();
 
