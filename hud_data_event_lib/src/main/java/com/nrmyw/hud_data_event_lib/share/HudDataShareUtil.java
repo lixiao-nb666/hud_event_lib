@@ -65,5 +65,9 @@ public class HudDataShareUtil {
         return share.getSnCode(nowMac);
     }
 
+    public boolean checkSnCode(String snCode){
+        return share.checkSnCodeIsOk(snCode);
+    }
+
 
 }

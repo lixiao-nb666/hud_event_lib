@@ -73,9 +73,14 @@ public class HudCmdRetrunDataUtil {
                     if(TextUtils.isEmpty(sn)){
                         sn= HudSnConfig.defSn;
                     }else {
-                        String shareSn=HudDataShareUtil.getInstance().getSnCode();
-                        if(!TextUtils.isEmpty(shareSn)){
-                            if(!sn.equals(shareSn)){
+                        if(HudDataShareUtil.getInstance().checkSnCode(sn)){
+                            //检测当前的SN码是否可用，如果可用，直接存储，并且直接使用
+                            HudDataShareUtil.getInstance().shareSnCode(sn);
+                        }else {
+                            //检测当前的SN码是否可用，如果不可用，查存储库
+                            String shareSn=HudDataShareUtil.getInstance().getSnCode();
+                            if(!TextUtils.isEmpty(shareSn)){
+                                //如果存储库，有，肯定不一样，直接替换当前SN，并且重写SN码
                                 sn=shareSn;
                                 HudEventManager.getInstance().getHudEvent().rewriteSN(sn);
                             }

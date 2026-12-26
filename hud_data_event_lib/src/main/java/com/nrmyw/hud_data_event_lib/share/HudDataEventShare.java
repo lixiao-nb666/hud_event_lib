@@ -48,25 +48,37 @@ class HudDataEventShare extends BaseShare {
 
 
     public void putSnCode(String mac,String nowSnCode){
-        try {
-            if(TextUtils.isEmpty(nowSnCode)||TextUtils.isEmpty(mac)){
+
+            if(TextUtils.isEmpty(mac)){
+                return ;
+            }
+            if(!checkSnCodeIsOk(nowSnCode)){
                 return;
             }
+            putString(versionKey+mac,nowSnCode);
+
+    }
+
+    public boolean checkSnCodeIsOk(String nowSnCode){
+        try {
+            if(TextUtils.isEmpty(nowSnCode)){
+                return false;
+            }
             if(nowSnCode.length()!=10){
-                return;
+                return false;
             }
             int index=nowSnCode.indexOf(HudSnConfig.defSnMustHave);
             if(index!=0){
-                return;
+                return false;
             }
             String numbStr=nowSnCode.substring(5);
             int numb=Integer.valueOf(numbStr);
             if(numb==0){
-                return;
+                return false;
             }
-            putString(versionKey+mac,nowSnCode);
+            return true;
         }catch (Exception e){
-
+            return false;
         }
 
     }
