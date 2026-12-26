@@ -69,7 +69,7 @@ public class HudDataShareUtil {
     public boolean checkSnCode(String nowSnCode){
 
         try {
-         
+
             if(TextUtils.isEmpty(nowSnCode)){
                 return false;
             }

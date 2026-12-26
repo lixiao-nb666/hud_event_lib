@@ -21,8 +21,8 @@ class HudDataEventShare extends BaseShare {
         if(TextUtils.isEmpty(mac)){
             return "";
         }
-        String shareStr=getString(versionKey+mac);
-        return shareStr;
+
+        return getString(versionKey+mac);
 
     }
 
@@ -43,8 +43,7 @@ class HudDataEventShare extends BaseShare {
         if(TextUtils.isEmpty(mac)){
             return "";
         }
-        String shareStr=getString(snCodeKey+mac);
-        return shareStr;
+        return getString(snCodeKey+mac);
 
     }
 
@@ -57,7 +56,7 @@ class HudDataEventShare extends BaseShare {
             if(!HudDataShareUtil.getInstance().checkSnCode(nowSnCode)){
                 return;
             }
-            putString(versionKey+mac,nowSnCode);
+            putString(snCodeKey+mac,nowSnCode);
 
     }
 
