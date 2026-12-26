@@ -3,6 +3,7 @@ package com.nrmyw.hud_data_event_lib.share;
 import android.content.Context;
 import android.text.TextUtils;
 
+
 public class HudDataShareUtil {
 
     private static HudDataShareUtil hudDataShareUtil;
@@ -65,9 +66,39 @@ public class HudDataShareUtil {
         return share.getSnCode(nowMac);
     }
 
-    public boolean checkSnCode(String snCode){
-        return share.checkSnCodeIsOk(snCode);
+    public boolean checkSnCode(String nowSnCode){
+
+        try {
+         
+            if(TextUtils.isEmpty(nowSnCode)){
+                return false;
+            }
+
+            if(nowSnCode.length()<8||nowSnCode.length()>20){
+                return false;
+            }
+
+            int index=nowSnCode.indexOf(HudSnConfig.defSnMustHave);
+
+            if(index!=0){
+                return false;
+            }
+
+            String numbStr=nowSnCode.substring(5);
+            int numb=Integer.valueOf(numbStr);
+
+            if(numb==0){
+                return false;
+            }
+
+            return true;
+        }catch (Exception e){
+
+            return false;
+        }
     }
+
+
 
 
 }

@@ -3,13 +3,15 @@ package com.nrmyw.hud_data_event_lib.share;
 import android.content.Context;
 import android.text.TextUtils;
 
-import com.nrmyw.hud_data_event_lib.bean.VersionShareBean;
 
 import java.util.List;
 
 class HudDataEventShare extends BaseShare {
     public HudDataEventShare(Context context) {
         super(context);
+    }
+    public HudDataEventShare() {
+      this(null);
     }
     private final String versionKey="Hud_Version_Key_";
     private final String snCodeKey="Hud_sn_code_Key_";
@@ -52,34 +54,13 @@ class HudDataEventShare extends BaseShare {
             if(TextUtils.isEmpty(mac)){
                 return ;
             }
-            if(!checkSnCodeIsOk(nowSnCode)){
+            if(!HudDataShareUtil.getInstance().checkSnCode(nowSnCode)){
                 return;
             }
             putString(versionKey+mac,nowSnCode);
 
     }
 
-    public boolean checkSnCodeIsOk(String nowSnCode){
-        try {
-            if(TextUtils.isEmpty(nowSnCode)){
-                return false;
-            }
-            if(nowSnCode.length()!=10){
-                return false;
-            }
-            int index=nowSnCode.indexOf(HudSnConfig.defSnMustHave);
-            if(index!=0){
-                return false;
-            }
-            String numbStr=nowSnCode.substring(5);
-            int numb=Integer.valueOf(numbStr);
-            if(numb==0){
-                return false;
-            }
-            return true;
-        }catch (Exception e){
-            return false;
-        }
 
-    }
+
 }

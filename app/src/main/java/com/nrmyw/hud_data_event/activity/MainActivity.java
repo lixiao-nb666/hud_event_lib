@@ -66,6 +66,10 @@ public class MainActivity extends AppCompatActivity {
         HudDataShareUtil.getInstance().updateOk();
         Log.i("kankanshibushikong","kankanshibushikong:version---"+ HudDataShareUtil.getInstance().getShareVersion());
 
+        String test="A241021001";
+        boolean isOk=HudDataShareUtil.getInstance().checkSnCode(test);
+        Log.i("shenmegui","shenmeguicheck:0"+isOk);
+
     }
 
 
