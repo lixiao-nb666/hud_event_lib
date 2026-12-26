@@ -9,7 +9,9 @@ import com.nrmyw.ble_event_lib.config.NewBeeBleConfig;
 import com.nrmyw.ble_event_lib.statu.BleStatu;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventSubscriptionSubject;
 import com.nrmyw.ble_event_lib.util.BleByteUtil;
+import com.nrmyw.hud_data_event_lib.HudEventManager;
 import com.nrmyw.hud_data_event_lib.share.HudDataShareUtil;
+import com.nrmyw.hud_data_event_lib.share.HudSnConfig;
 import com.nrmyw.hud_data_event_lib.share.HudVersionConfig;
 import com.nrmyw.hud_data_event_lib.type.VersionCompareType;
 import com.nrmyw.hud_data_lib.event.ar.ArRetrunEventSubscriptionSubject;
@@ -68,6 +70,17 @@ public class HudCmdRetrunDataUtil {
                     String sn= new String(data, StandardCharsets.UTF_8);
 //                    String sn= BleByteUtil.parseByte2HexStr(data);
                     sn=getNoNullString(sn);
+                    if(TextUtils.isEmpty(sn)){
+                        sn= HudSnConfig.defSn;
+                    }else {
+                        String shareSn=HudDataShareUtil.getInstance().getSnCode();
+                        if(!TextUtils.isEmpty(shareSn)){
+                            if(!sn.equals(shareSn)){
+                                sn=shareSn;
+                                HudEventManager.getInstance().getHudEvent().rewriteSN(sn);
+                            }
+                        }
+                    }
                     HudRetrunEventSubscriptionSubject.getInstence().getSN(sn);
                     break;
                 case GET_DEVICE_VERSION:

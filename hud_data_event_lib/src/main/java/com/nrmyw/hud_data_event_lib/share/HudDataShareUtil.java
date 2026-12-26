@@ -52,7 +52,18 @@ public class HudDataShareUtil {
 
         return share.getVersionCode(nowMac);
     }
-
+    public void shareSnCode(String snCode){
+        if(null==share){
+            return;
+        }
+        share.putSnCode(nowMac,snCode);
+    }
+    public String getSnCode(){
+        if(null==share){
+            return "";
+        }
+        return share.getSnCode(nowMac);
+    }
 
 
 }

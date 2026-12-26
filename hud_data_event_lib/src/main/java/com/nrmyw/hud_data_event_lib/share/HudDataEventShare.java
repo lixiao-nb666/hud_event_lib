@@ -12,6 +12,7 @@ class HudDataEventShare extends BaseShare {
         super(context);
     }
     private final String versionKey="Hud_Version_Key_";
+    private final String snCodeKey="Hud_sn_code_Key_";
 
 
     public String getVersionCode(String mac){
@@ -35,4 +36,38 @@ class HudDataEventShare extends BaseShare {
     }
 
 
+
+    public String getSnCode(String mac){
+        if(TextUtils.isEmpty(mac)){
+            return "";
+        }
+        String shareStr=getString(snCodeKey+mac);
+        return shareStr;
+
+    }
+
+
+    public void putSnCode(String mac,String nowSnCode){
+        try {
+            if(TextUtils.isEmpty(nowSnCode)||TextUtils.isEmpty(mac)){
+                return;
+            }
+            if(nowSnCode.length()!=10){
+                return;
+            }
+            int index=nowSnCode.indexOf(HudSnConfig.defSnMustHave);
+            if(index!=0){
+                return;
+            }
+            String numbStr=nowSnCode.substring(5);
+            int numb=Integer.valueOf(numbStr);
+            if(numb==0){
+                return;
+            }
+            putString(versionKey+mac,nowSnCode);
+        }catch (Exception e){
+
+        }
+
+    }
 }
