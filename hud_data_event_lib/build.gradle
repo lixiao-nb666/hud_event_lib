@@ -4,11 +4,11 @@ plugins {
 
 android {
     namespace 'com.nrmyw.hud_data_event_lib'
-    compileSdk 33
+    compileSdk 31
 
     defaultConfig {
         minSdk 21
-        targetSdk 33
+        targetSdk 31
     }
 
 
